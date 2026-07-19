@@ -1,0 +1,13 @@
+import ObstructionCertificate
+
+namespace Erdos10.Obstruction
+
+#print axioms Certificate.valid_of_reduced
+#print axioms EqualityKiller.validFor_of_reduced
+#print axioms progression_avoids_primePlusAtMostThree
+#print axioms reduced_certified_odd_progression
+#print axioms not_primeLike_of_proper_divisor_ne
+#print axioms mixed_progression_avoids_primePlusAtMostThree
+#print axioms reduced_certified_mixed_odd_progression
+
+end Erdos10.Obstruction
