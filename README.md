@@ -72,6 +72,18 @@ Current honest count: **103 files — 97 verified from this repository alone,
 and `sorry`-free axiom reports on `leanprover/lean4:v4.19.0` + mathlib
 `v4.19.0`.**
 
+## Research corpus (added 2026-07-21)
+
+The full prose research record behind these certificates is now published in
+`research/` — the master audit ledger (`research/MATH_NOTES.md`, §0–§138), 162
+audit/verdict documents (`research/fable/`), 257 exact-arithmetic check scripts
+(`research/checks/`), and the current solver-team working corpus
+(`research/endgame-unaudited/`, **unaudited — see its `00_UNAUDITED.md`**).
+Start with [`FINDINGS.md`](FINDINGS.md), which maps the results of record and
+states precisely what is and is not proved. The fail-closed rules below apply
+to the prose corpus exactly as to the Lean files: nothing in it claims a
+resolution of the problem.
+
 ## What this repository does NOT contain or claim
 
 - **No resolution of the Erdős problem is claimed.** The problem is open.

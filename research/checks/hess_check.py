@@ -1,0 +1,15 @@
+import sympy as sp
+x,y,u,a0,w = sp.symbols('x y u a0 w', positive=True)
+W = 2**w
+# Lambda_w(x) = 2^{-w} log(1+2^w x); theta = a0*Lam + y + u/(x*y)
+Lam = sp.Rational(1)/W*sp.log(1+W*x)
+theta = a0*Lam + y + u/(x*y)
+txx=sp.simplify(sp.diff(theta,x,2)); txy=sp.simplify(sp.diff(theta,x,y)); tyy=sp.simplify(sp.diff(theta,y,2))
+det=sp.simplify(txx*tyy-txy**2)
+print("theta_xx =",txx)
+print("theta_xy =",txy)
+print("theta_yy =",tyy)
+print("det Hess =",sp.factor(det))
+# leading term claim: det ≡ -(u/(x^2 y^2))^2 = -u^2/(x^4 y^4) ; check det + u^2/(x^4 y^4)
+resid=sp.simplify(det + u**2/(x**4*y**4))
+print("det + u^2 x^-4 y^-4 =",sp.factor(resid))
