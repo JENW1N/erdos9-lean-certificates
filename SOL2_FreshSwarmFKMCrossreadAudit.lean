@@ -54,9 +54,7 @@ theorem primeLocalAggregate_eq_card_div_of_residual_lt
         exact (not_le_of_gt (hlt x hx)) hle
       simp [hnot]
     _ = (F.card : ℚ) / ((p - 1 : ℕ) : ℚ) := by
-      rw [Finset.sum_const_zero]
-      simp
-      ring
+      rw [Finset.sum_const, nsmul_eq_mul, mul_one_div]
 
 /-- The displayed aggregate is strictly positive. -/
 theorem primeLocalAggregate_pos_of_residual_lt
@@ -70,7 +68,7 @@ theorem primeLocalAggregate_pos_of_residual_lt
   rw [primeLocalAggregate_eq_card_div_of_residual_lt hp F residual
     hpositive hlt]
   have hcard : 0 < (F.card : ℚ) := by
-    exact_mod_cast F.card_pos.mpr hF
+    exact_mod_cast Finset.card_pos.mpr hF
   have hden : 0 < ((p - 1 : ℕ) : ℚ) := by
     exact_mod_cast Nat.sub_pos_of_lt hp.one_lt
   positivity

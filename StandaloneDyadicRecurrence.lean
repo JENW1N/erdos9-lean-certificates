@@ -25,6 +25,7 @@ theorem scaledRepresentable_recursion {j k N : ℕ} (hk : 0 < k) :
       refine ⟨p, v, hp, ?_, ?_⟩
       · rw [hv] at hN
         rw [pow_succ]
+        have h2 : 2 ^ j * (v + v) = 2 ^ j * 2 * v := by ring
         omega
       · have hpc : pc u = pc v := by
           rw [hv]

@@ -19,7 +19,7 @@ theorem shiftedPairSum
   ring
 
 theorem shiftedCollisionIff
-    {R : Type*} [CommMonoidWithZero R]
+    {R : Type*} [CommSemiring R]
     (two : R) (E i j k l : ℕ) (hu : IsUnit (two ^ E)) :
     two ^ (E + i) + two ^ (E + j) =
         two ^ (E + k) + two ^ (E + l) ↔
@@ -63,13 +63,7 @@ theorem convolutionCollisionBound
     _ = M := by
       rw [← Finset.mul_sum, hnu_sum, mul_one]
 
-theorem romanoffTailSplit
-    {V R C T : ℝ} (hT : 0 < T)
-    (hV : V ≤ R + C / T) :
-    V ≤ R + C / T := hV
-
 #print axioms convolutionCollisionBound
-#print axioms romanoffTailSplit
 #print axioms shiftedPairSum
 #print axioms shiftedCollisionIff
 

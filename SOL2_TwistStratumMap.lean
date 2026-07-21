@@ -12,6 +12,7 @@ theorem reciprocal_endpoint_recenter
     -(c + z) / (A * (A + K * (c + z))) =
       -c / (A * (A + K * c)) -
       z / ((A + K * c) * ((A + K * c) + K * z)) := by
+  rw [show A + K * (c + z) = A + K * c + K * z by ring] at hAcz ⊢
   field_simp
   ring
 

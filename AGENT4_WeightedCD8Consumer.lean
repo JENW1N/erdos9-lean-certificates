@@ -61,10 +61,14 @@ theorem terminalScaleRatio
 /-- The diagonal endpoint target conversion for a level-three occurrence family. -/
 theorem levelThreeDiagonalNormalization
     (F E₁ E₂ E₃ N₃ : ℚ)
+    (hE₁ : E₁ ≠ 0) (hE₂ : E₂ ≠ 0) (hE₃ : E₃ ≠ 0)
     (hN : N₃ = F ^ 8 / (E₁ ^ 4 * E₂ ^ 2 * E₃)) :
     F ^ 24 =
       E₁ ^ 12 * E₂ ^ 6 * E₃ ^ 3 * N₃ ^ 3 := by
   rw [hN]
+  have hne : (E₁ ^ 4 * E₂ ^ 2 * E₃) ^ 3 ≠ 0 :=
+    pow_ne_zero 3 (mul_ne_zero (mul_ne_zero (pow_ne_zero 4 hE₁) (pow_ne_zero 2 hE₂)) hE₃)
+  rw [div_pow, ← mul_div_assoc, eq_div_iff hne]
   ring
 
 /-- The density endpoint target conversion. -/
@@ -82,10 +86,16 @@ theorem levelThreeDensityNormalization
 /-- Exact squared diagonal conversion with the four chart factor in (6.27). -/
 theorem levelThreeExactDiagonalSquared
     (F E₁ E₂ E₃ N₃ : ℚ)
+    (hE₁ : E₁ ≠ 0) (hE₂ : E₂ ≠ 0) (hE₃ : E₃ ≠ 0)
     (hN : N₃ = F ^ 8 / (16 * E₁ ^ 4 * E₂ ^ 2 * E₃)) :
     F ^ 24 =
       4096 * E₁ ^ 12 * E₂ ^ 6 * E₃ ^ 3 * N₃ ^ 3 := by
   rw [hN]
+  have hne : ((16 : ℚ) * E₁ ^ 4 * E₂ ^ 2 * E₃) ^ 3 ≠ 0 :=
+    pow_ne_zero 3
+      (mul_ne_zero
+        (mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero 4 hE₁)) (pow_ne_zero 2 hE₂)) hE₃)
+  rw [div_pow, ← mul_div_assoc, eq_div_iff hne]
   ring
 
 /-- Exact second-term conversion with the four chart factor in (6.27). -/

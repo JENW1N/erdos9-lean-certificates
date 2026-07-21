@@ -16,8 +16,7 @@ theorem sumProductFactorization
     (f : A → ℚ) (g : B → ℚ) :
     (∑ z : A × B, f z.1 * g z.2) =
       (∑ a : A, f a) * (∑ b : B, g b) := by
-  rw [Fintype.sum_prod_type]
-  simp [Finset.mul_sum]
+  rw [Finset.sum_mul_sum, Fintype.sum_prod_type]
 
 theorem averageProductFactorization
     {A B : Type*} [Fintype A] [Fintype B]
@@ -39,12 +38,9 @@ theorem localJointFloor
   have hppos : 0 ≤ p / (p - 1) := by positivity
   have hdpos : 0 < d := lt_of_lt_of_le (by norm_num) hd
   have hd2pos : 0 < d ^ 2 := sq_pos_of_pos hdpos
-  have hscale : (1 / d : ℚ) * d ^ 2 = d := by
-    field_simp
-    ring
   have hfrac : nu / d ^ 2 ≤ 1 / d := by
-    apply (div_le_iff₀ hd2pos).2
-    simpa [hscale] using hnu
+    rw [div_le_div_iff₀ hd2pos hdpos]
+    nlinarith
   exact mul_le_mul_of_nonneg_left (sub_le_sub_left hfrac 1) hppos
 
 theorem localJointFloorPositive
@@ -60,7 +56,9 @@ theorem localJointFloorPositive
 theorem fixedOmittedPrimePositive
     {p d : ℚ} (hp : 2 < p) (hd : 0 < d) :
     0 < 1 / ((p - 2) * d ^ 2) := by
-  positivity
+  have h2 : 0 < p - 2 := sub_pos.mpr hp
+  have hd2 : 0 < d ^ 2 := by positivity
+  exact div_pos one_pos (mul_pos h2 hd2)
 
 theorem fermatRatio :
     ((20643525 : ℚ) / 33554432) /
